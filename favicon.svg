@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#0a120f"/>
+  <g fill="#c8264a" stroke="#0a120f" stroke-width="2.4" stroke-linejoin="round">
+    <path id="petal" d="M32 32C19 24 17 5 27 5q4 0 5 4q1-4 5-4c10 0 8 19-5 27z"/>
+    <use href="#petal" transform="rotate(72 32 32)"/>
+    <use href="#petal" transform="rotate(144 32 32)"/>
+    <use href="#petal" transform="rotate(216 32 32)"/>
+    <use href="#petal" transform="rotate(288 32 32)"/>
+  </g>
+  <circle cx="32" cy="32" r="9" fill="#e8ab30" stroke="#0a120f" stroke-width="2.4"/>
+</svg>

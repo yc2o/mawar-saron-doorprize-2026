@@ -1,0 +1,134 @@
+/* The title stands in the alpine sky above the canopy, and the draw button is a riveted brass signal plate on the snowy platform. */
+
+html[data-design="station"] .stage {
+  --plate-width: clamp(168px, min(25vw, 31svh), 320px);
+  --plate-height: clamp(60px, min(9.6svh, 15.5vw), 102px);
+  padding-bottom: max(3.6svh, env(safe-area-inset-bottom));
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  html[data-design="station"] .stage {
+    grid-template: auto auto minmax(2svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+    padding: 1.8svh 0 max(3.4svh, env(safe-area-inset-bottom));
+  }
+
+  html[data-design="station"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+html[data-design="station"] .station-lit-overlay,
+html[data-design="station"] .station-train,
+html[data-design="station"] .station-board,
+html[data-design="station"] .station-front {
+  will-change: transform, opacity;
+}
+
+html[data-design="station"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 1svh 0 0.8svh;
+  text-shadow: 0 2px 14px var(--station-title-shadow, rgb(0 0 0 / 0.35));
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  html[data-design="station"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(4.8svh, 3vw);
+  }
+
+  html[data-design="station"] .title span {
+    display: inline;
+  }
+}
+
+/* Riveted brass signal plate mounted on the platform pedestal. */
+html[data-design="station"] .heart {
+  width: var(--plate-width);
+  height: var(--plate-height);
+  padding: 0 18px;
+  border-radius: 10px;
+  background-color: var(--station-brass, var(--tertiary));
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--station-rivet, var(--lead)) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--station-rivet, var(--lead)) 2.6px, transparent 3px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--station-rivet, var(--lead)) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--station-rivet, var(--lead)) 2.6px, transparent 3px),
+    linear-gradient(180deg, var(--station-brass-top, var(--tertiary)), var(--station-brass, var(--tertiary)) 48%, var(--station-brass-bottom, var(--tertiary)));
+  color: var(--station-on-brass, var(--on-tertiary));
+  border: 2.5px solid var(--station-iron);
+  box-shadow:
+    inset 0 1px 0 var(--station-brass-shine),
+    inset 0 0 0 4px var(--station-brass-rim),
+    0 8px 22px var(--station-shadow);
+  --label-room: 0.84;
+  font-size: calc(var(--plate-height) * 0.44);
+  letter-spacing: 0.04em;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease-out, box-shadow 180ms ease-out;
+}
+
+html[data-design="station"] .heart.has-long-label {
+  font-size: calc(var(--plate-height) * 0.28);
+  letter-spacing: 0.02em;
+}
+
+html[data-design="station"] .stamens {
+  display: none;
+}
+
+html[data-design="station"] .heart:hover:not(:disabled) {
+  background-color: var(--station-brass-hover);
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--station-rivet) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--station-rivet) 2.6px, transparent 3px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--station-rivet) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--station-rivet) 2.6px, transparent 3px),
+    linear-gradient(180deg, var(--station-brass-hover), var(--station-brass) 60%, var(--station-brass-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--station-brass-shine),
+    inset 0 0 0 4px var(--station-brass-rim),
+    0 10px 26px var(--station-shadow);
+}
+
+html[data-design="station"] .heart:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+html[data-design="station"] .heart:disabled {
+  background-color: var(--station-plate-off);
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--station-rivet-off) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--station-rivet-off) 2.6px, transparent 3px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--station-rivet-off) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--station-rivet-off) 2.6px, transparent 3px),
+    linear-gradient(180deg, var(--station-plate-off-top), var(--station-plate-off));
+  color: var(--station-on-plate-off);
+  box-shadow:
+    inset 0 0 0 4px var(--station-rivet-off),
+    0 5px 14px var(--station-shadow);
+}
+
+html[data-design="station"] .heart.is-lit:disabled {
+  background-color: var(--station-brass);
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--station-rivet) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--station-rivet) 2.6px, transparent 3px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--station-rivet) 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--station-rivet) 2.6px, transparent 3px),
+    linear-gradient(180deg, var(--station-brass-hover), var(--station-brass) 52%, var(--station-brass-bottom));
+  color: var(--station-on-brass);
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  html[data-design="station"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="station"] .heart {
+    transition: none;
+  }
+}

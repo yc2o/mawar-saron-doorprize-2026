@@ -1,0 +1,137 @@
+/* Title crowns the upper sky above the topper star; the draw button hangs as a brass ornament at the foot. */
+
+:root[data-design="tree"] .stage {
+  --ornament: clamp(90px, min(16.5svh, 28vw), 196px);
+  padding-bottom: max(3.6svh, env(safe-area-inset-bottom));
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root[data-design="tree"] .stage {
+    grid-template: auto auto minmax(2svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+    padding: 1.8svh 0 max(3.6svh, env(safe-area-inset-bottom));
+  }
+
+  :root[data-design="tree"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+:root[data-design="tree"] .tree-lit {
+  will-change: opacity;
+}
+
+:root[data-design="tree"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 0.9svh 0 1svh;
+  text-shadow: 0 2px 10px var(--tree-title-shadow, transparent);
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  /* Single row reserves vertical room for the topper star and large digit baubles. */
+  :root[data-design="tree"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(4.8svh, 2.95vw);
+  }
+
+  :root[data-design="tree"] .title span {
+    display: inline;
+  }
+}
+
+:root[data-design="tree"] .heart {
+  width: var(--ornament);
+  height: var(--ornament);
+  border-radius: 50%;
+  border: max(3px, calc(var(--ornament) * 0.036)) solid var(--tree-brass-rim, var(--tertiary));
+  background: radial-gradient(
+    circle at 34% 28%,
+    var(--tree-brass-shine, var(--tertiary)) 0%,
+    var(--tree-brass-mid, var(--tertiary)) 56%,
+    var(--tree-brass-edge, var(--primary)) 100%
+  );
+  color: var(--tree-on-brass, var(--on-tertiary));
+  box-shadow:
+    inset 0 2px 3px var(--tree-brass-inner, rgba(255, 255, 255, 0.35)),
+    inset 0 -6px 14px var(--tree-brass-shade, rgba(0, 0, 0, 0.32)),
+    0 10px 24px rgba(0, 0, 0, 0.42);
+  --label-room: 0.78;
+  font-size: calc(var(--ornament) * 0.25);
+}
+
+/* Top finial cap makes the circular draw control read as a hung brass ornament. */
+:root[data-design="tree"] .heart::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ornament) * -0.105);
+  left: 50%;
+  width: calc(var(--ornament) * 0.24);
+  height: calc(var(--ornament) * 0.11);
+  transform: translateX(-50%);
+  border-radius: 4px 4px 2px 2px;
+  border: 2px solid var(--tree-brass-edge, var(--lead));
+  background: linear-gradient(
+    90deg,
+    var(--tree-brass-edge, var(--lead)) 0%,
+    var(--tree-brass-shine, var(--tertiary)) 42%,
+    var(--tree-brass-mid, var(--tertiary)) 72%,
+    var(--tree-brass-edge, var(--lead)) 100%
+  );
+  pointer-events: none;
+}
+
+/* Engraved inner hairline recalls hammered festive brass medallions. */
+:root[data-design="tree"] .heart::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ornament) * 0.065);
+  border-radius: 50%;
+  border: 1.5px solid var(--tree-brass-groove, rgba(0, 0, 0, 0.24));
+  pointer-events: none;
+}
+
+:root[data-design="tree"] .heart.has-long-label {
+  font-size: calc(var(--ornament) * 0.155);
+}
+
+:root[data-design="tree"] .stamens {
+  display: none;
+}
+
+:root[data-design="tree"] .heart:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+:root[data-design="tree"] .heart:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+:root[data-design="tree"] .heart:disabled {
+  border-color: var(--tree-wood-rim, var(--outline));
+  background: radial-gradient(
+    circle at 36% 28%,
+    var(--tree-wood-mid, var(--lead)) 0%,
+    var(--tree-wood-deep, var(--lead)) 100%
+  );
+  color: var(--tree-on-wood, var(--surface));
+  filter: none;
+}
+
+:root[data-design="tree"] .heart.is-lit:disabled {
+  border-color: var(--tree-brass-rim, var(--tertiary));
+  background: radial-gradient(
+    circle at 34% 28%,
+    var(--tree-brass-shine, var(--tertiary)) 0%,
+    var(--tree-brass-mid, var(--tertiary)) 56%,
+    var(--tree-brass-edge, var(--primary)) 100%
+  );
+  color: var(--tree-on-brass, var(--on-tertiary));
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  :root[data-design="tree"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,87 @@
+/* The title is the sign over the shop window, the draw button the plate of the turning handle. */
+
+:root[data-design="capsule"] .stage {
+  --knob: clamp(84px, min(13.4svh, 27vw), 190px);
+  padding: 0 0 max(5.8svh, env(safe-area-inset-bottom));
+}
+
+:root[data-design="capsule"] .capsule-layer {
+  position: absolute;
+}
+
+:root[data-design="capsule"] .capsule-dim,
+:root[data-design="capsule"] .capsule-lamps {
+  will-change: opacity;
+}
+
+:root[data-design="capsule"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 2.1svh 0 0.9svh;
+}
+
+:root[data-design="capsule"] .heart {
+  width: var(--knob);
+  height: var(--knob);
+  border: calc(var(--knob) * 0.03) solid var(--capsule-plate-off);
+  background: radial-gradient(circle at 36% 28%, var(--capsule-plate-light), var(--capsule-plate) 62%);
+  color: var(--capsule-on-plate);
+  --label-room: 0.84;
+  font-size: calc(var(--knob) * 0.29);
+}
+
+:root[data-design="capsule"] .heart.has-long-label {
+  font-size: calc(var(--knob) * 0.185);
+}
+
+:root[data-design="capsule"] .stamens {
+  display: none;
+}
+
+:root[data-design="capsule"] .heart:hover:not(:disabled) {
+  background: radial-gradient(circle at 36% 28%, white, var(--capsule-plate-light) 70%);
+}
+
+:root[data-design="capsule"] .heart:disabled:not(.is-lit) {
+  background: var(--capsule-plate-off);
+  color: var(--capsule-on-plate-off);
+}
+
+/* The tool buttons have the first row to themselves where the title needs the whole width. */
+@media (max-aspect-ratio: 5/4) {
+  :root[data-design="capsule"] .title {
+    padding-top: calc(max(2.4svh, env(safe-area-inset-top)) + var(--tool) + 0.9svh);
+  }
+}
+
+/* The handle stays on the machine in the middle on low screens too. */
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root[data-design="capsule"] .stage {
+    --knob: max(48px, 13.4svh);
+    grid-template: auto auto minmax(2svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+    padding: 0 0 max(5.8svh, env(safe-area-inset-bottom));
+  }
+
+  :root[data-design="capsule"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-aspect-ratio: 5/4) {
+  /* One line leaves the height to the machine. It stays clear of the tool buttons. */
+  :root[data-design="capsule"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(4.8svh, 3.1vw);
+  }
+
+  :root[data-design="capsule"] .title span {
+    display: inline;
+  }
+
+  /* The popup covers most of the title, and the ends that stay visible look like a mistake. */
+  :root[data-design="capsule"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}

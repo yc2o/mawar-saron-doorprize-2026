@@ -1,0 +1,98 @@
+/* The room is painted at night in every palette, so the title is light in all of them. */
+
+:root[data-design="gifts"] .stage {
+  --seal: clamp(88px, min(15.4svh, 27vw), 190px);
+  padding: 0 0 max(3.2svh, env(safe-area-inset-bottom));
+}
+
+:root[data-design="gifts"] .gifts-gold,
+:root[data-design="gifts"] .gifts-hush {
+  will-change: opacity;
+}
+
+:root[data-design="gifts"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 2.6svh 0 0.8svh;
+  color: oklch(0.97 0.025 90);
+  text-shadow: 0 2px 10px oklch(0.1 0.03 45 / 0.75);
+}
+
+/* A wax seal: poured, so never quite round, with the ring the stamp left in it. */
+:root[data-design="gifts"] .heart {
+  width: var(--seal);
+  height: var(--seal);
+  border-radius: 47% 53% 50% 50% / 52% 47% 53% 48%;
+  background: radial-gradient(circle at 36% 26%, color-mix(in oklab, var(--gifts-wax) 80%, white), var(--gifts-wax) 48%, color-mix(in oklab, var(--gifts-wax) 72%, black));
+  color: oklch(0.98 0.02 90);
+  box-shadow:
+    inset 0 3px 4px oklch(1 0 0 / 0.35),
+    inset 0 -6px 12px oklch(0 0 0 / 0.4),
+    0 10px 20px oklch(0.08 0.02 45 / 0.6);
+  --label-room: 0.72;
+  font-size: calc(var(--seal) * 0.25);
+}
+
+:root[data-design="gifts"] .heart::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seal) * 0.085);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 3px 6px oklch(0 0 0 / 0.45),
+    0 1px 1px oklch(1 0 0 / 0.3);
+  pointer-events: none;
+}
+
+:root[data-design="gifts"] .heart.has-long-label {
+  font-size: calc(var(--seal) * 0.155);
+}
+
+:root[data-design="gifts"] .stamens {
+  display: none;
+}
+
+:root[data-design="gifts"] .heart:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+:root[data-design="gifts"] .heart:disabled:not(.is-lit) {
+  filter: brightness(0.72);
+}
+
+/* The tool buttons have the first row to themselves where the title needs the whole width. */
+@media (max-aspect-ratio: 5/4) {
+  :root[data-design="gifts"] .title {
+    padding-top: calc(max(2.4svh, env(safe-area-inset-top)) + var(--tool) + 0.9svh);
+  }
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root[data-design="gifts"] .stage {
+    --seal: max(52px, 15svh);
+    grid-template: auto auto minmax(2svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+  }
+
+  :root[data-design="gifts"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-aspect-ratio: 5/4) {
+  /* One line leaves the height to the presents. It stays clear of the tool buttons. */
+  :root[data-design="gifts"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(4.8svh, 3.1vw);
+  }
+
+  :root[data-design="gifts"] .title span {
+    display: inline;
+  }
+
+  /* The popup covers most of the title, and the ends that stay visible look like a mistake. */
+  :root[data-design="gifts"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}

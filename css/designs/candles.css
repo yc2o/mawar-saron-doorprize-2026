@@ -1,0 +1,110 @@
+/* The title rests high in the stone vault; the draw button is a cast-brass altar bell on the table apron. */
+
+:root[data-design="candles"] .stage {
+  --bell: clamp(112px, min(19.5svh, 34vw), 244px);
+  padding-bottom: max(4.2svh, env(safe-area-inset-bottom));
+}
+
+/* Keep the bell centred beneath the lanterns on wide, low screens. */
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root[data-design="candles"] .stage {
+    grid-template: auto auto minmax(2svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+    padding: 2svh 0 max(4svh, env(safe-area-inset-bottom));
+  }
+
+  :root[data-design="candles"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+:root[data-design="candles"] .candles-hall-lit,
+:root[data-design="candles"] .candles-table-lit {
+  will-change: opacity;
+}
+
+:root[data-design="candles"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 1.1svh 0 1.2svh;
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  :root[data-design="candles"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(5svh, 3vw);
+  }
+
+  :root[data-design="candles"] .title span {
+    display: inline;
+  }
+}
+
+:root[data-design="candles"] .heart {
+  width: var(--bell);
+  height: calc(var(--bell) * 0.82);
+  padding-top: calc(var(--bell) * 0.14);
+  border: max(2px, calc(var(--bell) * 0.018)) solid var(--candles-brass-rim);
+  border-radius: 50% 50% 18% 18% / 68% 68% 20% 20%;
+  background:
+    radial-gradient(ellipse 68% 48% at 38% 24%, var(--candles-brass-hi) 0%, transparent 72%),
+    linear-gradient(180deg, var(--candles-brass-mid) 0%, var(--candles-brass) 58%, var(--candles-brass-lo) 100%);
+  box-shadow:
+    inset 0 calc(var(--bell) * 0.035) calc(var(--bell) * 0.06) rgba(255, 248, 224, 0.32),
+    inset 0 calc(var(--bell) * -0.05) calc(var(--bell) * 0.08) rgba(18, 10, 4, 0.36),
+    0 calc(var(--bell) * 0.04) calc(var(--bell) * 0.11) rgba(6, 4, 2, 0.48);
+  color: var(--candles-on-brass);
+  --label-room: 0.78;
+  font-size: calc(var(--bell) * 0.245);
+  transition: transform 140ms var(--ease-out), filter 160ms ease-out;
+}
+
+:root[data-design="candles"] .heart.has-long-label {
+  font-size: calc(var(--bell) * 0.155);
+}
+
+:root[data-design="candles"] .stamens {
+  display: none;
+}
+
+:root[data-design="candles"] .heart:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+:root[data-design="candles"] .heart:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+  filter: brightness(0.96);
+}
+
+:root[data-design="candles"] .heart:disabled {
+  border-color: var(--candles-bronze-rim);
+  background: linear-gradient(180deg, var(--candles-bronze-hi) 0%, var(--candles-bronze) 100%);
+  color: var(--candles-on-bronze);
+  filter: none;
+}
+
+:root[data-design="candles"] .heart.is-lit:disabled {
+  border-color: var(--candles-brass-rim);
+  background:
+    radial-gradient(ellipse 68% 48% at 38% 24%, var(--candles-brass-hi) 0%, transparent 72%),
+    linear-gradient(180deg, var(--candles-brass-mid) 0%, var(--candles-brass) 58%, var(--candles-brass-lo) 100%);
+  color: var(--candles-on-brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design="candles"] .heart {
+    transition: none;
+  }
+
+  :root[data-design="candles"] .heart:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Prevent title ends from peeking around the winner dialog on widescreen displays. */
+@media (min-aspect-ratio: 5 / 4) {
+  :root[data-design="candles"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}

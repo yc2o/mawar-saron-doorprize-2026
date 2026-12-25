@@ -1,0 +1,92 @@
+/* The title stands in the sky and the draw button is the lit door of the house in front. */
+
+:root[data-design="star"] .stage {
+  --door: clamp(92px, min(18.5svh, 32vw), 250px);
+  padding-bottom: max(5.2svh, env(safe-area-inset-bottom));
+}
+
+/* The door stays under the middle of the sky, where the number stands, on low screens too. */
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root[data-design="star"] .stage {
+    grid-template: auto auto minmax(2svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+    padding: 2.2svh 0 max(5.2svh, env(safe-area-inset-bottom));
+  }
+
+  :root[data-design="star"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+:root[data-design="star"] .star-lit-sky,
+:root[data-design="star"] .star-stars,
+:root[data-design="star"] .star-ridge,
+:root[data-design="star"] .star-town,
+:root[data-design="star"] .star-town-light,
+:root[data-design="star"] .star-near-light {
+  will-change: transform, opacity;
+}
+
+:root[data-design="star"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 1.2svh 0 1.4svh;
+}
+
+@media (min-aspect-ratio: 5/4) {
+  /* One line leaves the height to the number. It stays clear of the tool buttons. */
+  :root[data-design="star"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(5.2svh, 3.1vw);
+  }
+
+  :root[data-design="star"] .title span {
+    display: inline;
+  }
+}
+
+:root[data-design="star"] .heart {
+  width: var(--door);
+  height: calc(var(--door) * 1.12);
+  padding-top: calc(var(--door) * 0.16);
+  border-radius: calc(var(--door) / 2) calc(var(--door) / 2) 0 0;
+  background: var(--star-gold);
+  color: var(--star-on-gold);
+  --label-room: 0.82;
+  font-size: calc(var(--door) * 0.3);
+}
+
+:root[data-design="star"] .heart.has-long-label {
+  font-size: calc(var(--door) * 0.185);
+}
+
+:root[data-design="star"] .stamens {
+  display: none;
+}
+
+:root[data-design="star"] .heart:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--star-gold) 84%, white);
+}
+
+:root[data-design="star"] .heart:active:not(:disabled) {
+  transform: none;
+  background: color-mix(in oklab, var(--star-gold) 70%, white);
+}
+
+:root[data-design="star"] .heart:disabled {
+  background: var(--star-closed);
+  color: var(--star-on-closed);
+}
+
+:root[data-design="star"] .heart.is-lit:disabled {
+  background: var(--star-gold);
+  color: var(--star-on-gold);
+}
+
+/* The popup covers most of the title, and the ends that stay visible look like a mistake. */
+@media (min-aspect-ratio: 5/4) {
+  :root[data-design="star"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}

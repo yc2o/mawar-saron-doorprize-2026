@@ -1,0 +1,126 @@
+/* Title rests cleanly above the crystal dome; the draw button is the engraved brass plate on the carved wood base. */
+
+:root[data-design="snowglobe"] .stage {
+  --plate-w: clamp(164px, min(28vw, 31svh), 320px);
+  --plate-h: clamp(64px, min(10.5svh, 15vw), 106px);
+  padding-bottom: max(2.6svh, env(safe-area-inset-bottom));
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root[data-design="snowglobe"] .stage {
+    grid-template: auto auto minmax(1.5svh, 1fr) auto / minmax(0, 1fr);
+    align-items: normal;
+    padding: 1.5svh 0 max(2.6svh, env(safe-area-inset-bottom));
+  }
+
+  :root[data-design="snowglobe"] .heart {
+    grid-row: 4;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+
+:root[data-design="snowglobe"] .title {
+  max-width: calc(100vw - 2 * var(--stage-gutter));
+  padding: 0.85svh 0 0.9svh;
+  text-shadow: 0 2px 10px var(--sg-title-shadow, transparent);
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  /* Single-line heading maximizes vertical diameter for the snow globe and its golden digits. */
+  :root[data-design="snowglobe"] .title {
+    max-width: calc(100vw - 2 * (3 * var(--tool) + 60px));
+    font-size: min(4.7svh, 2.9vw);
+  }
+
+  :root[data-design="snowglobe"] .title span {
+    display: inline;
+  }
+}
+
+:root[data-design="snowglobe"] .heart {
+  width: var(--plate-w);
+  height: var(--plate-h);
+  border-radius: 10px;
+  border: 3px solid var(--sg-brass-rim, var(--tertiary));
+  background: linear-gradient(
+    180deg,
+    var(--sg-brass-shine, var(--tertiary)) 0%,
+    var(--sg-brass-mid, var(--tertiary)) 52%,
+    var(--sg-brass-edge, var(--primary)) 100%
+  );
+  color: var(--sg-on-brass, var(--on-tertiary));
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.34),
+    0 4px 14px rgba(0, 0, 0, 0.48);
+  --label-room: 0.84;
+  font-size: calc(var(--plate-h) * 0.48);
+  letter-spacing: 0.02em;
+}
+
+/* Engraved inner border and corner rivet hints recall a screwed brass pedestal nameplate. */
+:root[data-design="snowglobe"] .heart::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 6px;
+  border: 1.5px solid var(--sg-brass-groove, rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+:root[data-design="snowglobe"] .heart::after {
+  content: "";
+  position: absolute;
+  inset: 10px 12px;
+  background:
+    radial-gradient(circle at 4px 4px, var(--sg-brass-groove, rgba(0, 0, 0, 0.36)) 2.4px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 4px) 4px, var(--sg-brass-groove, rgba(0, 0, 0, 0.36)) 2.4px, transparent 2.8px),
+    radial-gradient(circle at 4px calc(100% - 4px), var(--sg-brass-groove, rgba(0, 0, 0, 0.36)) 2.4px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), var(--sg-brass-groove, rgba(0, 0, 0, 0.36)) 2.4px, transparent 2.8px);
+  pointer-events: none;
+}
+
+:root[data-design="snowglobe"] .heart.has-long-label {
+  font-size: calc(var(--plate-h) * 0.34);
+}
+
+:root[data-design="snowglobe"] .stamens {
+  display: none;
+}
+
+:root[data-design="snowglobe"] .heart:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+:root[data-design="snowglobe"] .heart:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+:root[data-design="snowglobe"] .heart:disabled {
+  border-color: var(--sg-wood-rim, var(--outline));
+  background: linear-gradient(
+    180deg,
+    var(--sg-wood-mid, var(--lead)) 0%,
+    var(--sg-wood-deep, var(--lead)) 100%
+  );
+  color: var(--sg-on-wood, var(--surface));
+  filter: none;
+}
+
+:root[data-design="snowglobe"] .heart.is-lit:disabled {
+  border-color: var(--sg-brass-rim, var(--tertiary));
+  background: linear-gradient(
+    180deg,
+    var(--sg-brass-shine, var(--tertiary)) 0%,
+    var(--sg-brass-mid, var(--tertiary)) 52%,
+    var(--sg-brass-edge, var(--primary)) 100%
+  );
+  color: var(--sg-on-brass, var(--on-tertiary));
+}
+
+@media (min-aspect-ratio: 5 / 4) {
+  :root[data-design="snowglobe"]:has(.winner[open]) .title {
+    visibility: hidden;
+  }
+}

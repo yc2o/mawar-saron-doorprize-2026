@@ -1,0 +1,1342 @@
+@font-face {
+  font-family: "Texturina";
+  src: url("../fonts/texturina-black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("../fonts/cinzel-black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Sansita Swashed";
+  src: url("../fonts/sansita-swashed-black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../fonts/rubik-black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Anton";
+  src: url("../fonts/anton.woff2") format("woff2");
+  font-weight: 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("../fonts/rosario-variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* The colours below repeat the first preset, so the page is never unstyled while the
+   scripts load. themes.js and color.js replace all of them. */
+:root {
+  --ground: #0f231d;
+  --on-ground: #fefefe;
+  --surface: #f7f1e3;
+  --on-surface: #040404;
+  --on-surface-muted: #65635e;
+  --primary: #b01f30;
+  --on-primary: #fefefe;
+  --secondary: #1f7a52;
+  --on-secondary: #fefefe;
+  --tertiary: #e8ab30;
+  --on-tertiary: #040404;
+  --outline: #8f8b82;
+  --focus: #b37f18;
+  --lead: #07100c;
+  --error-text: #c43c41;
+
+  --display: "Texturina", "Georgia", serif;
+  --text: "Rosario", "Segoe UI", sans-serif;
+
+  --reel-count: 3;
+  --reel-ratio: 0.76;
+  --lead-width: clamp(7px, 1.25svh, 15px);
+  --stage-gutter: clamp(12px, 3vw, 48px);
+  --reel-height: min(44svh, (100vw - 2 * var(--stage-gutter) - 2 * var(--lead-width)) / (var(--reel-count) * var(--reel-ratio)));
+  --heart: clamp(108px, min(23.5svh, 34vw), 320px);
+  --tool: clamp(46px, 5.2svh, 60px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--ground);
+  color: var(--on-ground);
+  font-family: var(--text);
+  font-size: 100%;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button, label, input {
+  touch-action: manipulation;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Stage */
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(2svh, 1fr) auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2.2svh 0 max(4.6svh, env(safe-area-inset-bottom));
+  overflow: hidden;
+  opacity: 0;
+}
+
+.is-ready .stage {
+  opacity: 1;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer-glow {
+  mix-blend-mode: screen;
+  opacity: 0.34;
+}
+
+.frame path {
+  fill: none;
+}
+
+.frame .frame-face {
+  fill: var(--surface);
+}
+
+.frame .frame-lead {
+  stroke: var(--lead);
+  stroke-width: calc(var(--lead-width) * 1.5);
+  stroke-linejoin: round;
+}
+
+.frame .frame-ridge {
+  stroke: var(--tertiary);
+  stroke-width: calc(var(--lead-width) * 0.24);
+  stroke-linejoin: round;
+}
+
+.board {
+  position: relative;
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  padding: 0 calc(var(--lead-width) * 0.72) calc(var(--lead-width) * 0.72);
+}
+
+.title {
+  position: relative;
+  padding: 4.4svh 0 2.2svh;
+  color: var(--on-surface);
+  /* The size of the default title. title.js shrinks longer texts and enlarges short ones. */
+  font-size: min(5.5svh, 7.4vw);
+  text-align: center;
+}
+
+.has-reels .title {
+  max-width: calc(var(--reel-height) * var(--reel-ratio) * var(--reel-count));
+}
+
+.title span {
+  display: block;
+}
+
+.reels {
+  display: block;
+  width: calc(var(--reel-height) * var(--reel-ratio) * var(--reel-count));
+  height: var(--reel-height);
+  border-top: var(--lead-width) solid var(--lead);
+}
+
+.notice {
+  position: relative;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  padding: 0.7em 1em 0.5em;
+  color: var(--on-surface);
+  font-size: max(1.0625rem, 2.3svh);
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A design without reels places the title and the draw button itself. They join the grid
+   of the stage directly, and the panel that would carry them disappears. */
+:root:not(.has-reels) .board {
+  display: contents;
+}
+
+:root:not(.has-reels) #opening {
+  display: none;
+}
+
+:root:not(.has-reels) .title {
+  grid-row: 1;
+  color: var(--on-ground);
+}
+
+:root:not(.has-reels) .notice {
+  grid-row: 3;
+  align-self: end;
+  width: auto;
+  min-width: 0;
+  max-width: min(40ch, 100vw - 32px);
+  margin-bottom: 2svh;
+  border: 3px solid var(--lead);
+  background: var(--surface);
+}
+
+.no-script {
+  padding: 24px;
+  font-size: 1.25rem;
+}
+
+.heart {
+  position: relative;
+  grid-row: 4;
+  display: grid;
+  place-items: center;
+  width: var(--heart);
+  height: var(--heart);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+  font-family: var(--display);
+  /* The share of the button that a word may fill before it touches the anthers. app.js
+     lowers the font size when the chosen font needs more. */
+  --label-room: 0.7;
+  font-size: calc(var(--heart) * 0.235);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 140ms ease-out;
+}
+
+.heart.has-long-label {
+  font-size: calc(var(--heart) * 0.142);
+}
+
+:root:not(.has-reels) .heart {
+  --label-room: 0.88;
+}
+
+#spin-label {
+  max-width: calc(100% * var(--label-room));
+}
+
+.stamens {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+/* Two rings of dots are the anthers around the heart of a rose. */
+.stamens circle:first-child {
+  stroke-width: 2.6;
+  stroke-dasharray: 0 1;
+}
+
+.stamens circle:last-child {
+  stroke-width: 1.5;
+  stroke-dasharray: 0 1;
+  stroke-dashoffset: 0.5;
+}
+
+.heart:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--tertiary) 86%, white);
+}
+
+.heart:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.heart:focus-visible {
+  outline: 5px solid var(--focus);
+  outline-offset: 5px;
+  box-shadow: 0 0 0 14px var(--ground);
+}
+
+.heart:disabled {
+  background: color-mix(in oklab, var(--tertiary) 30%, var(--lead));
+  color: color-mix(in oklab, var(--tertiary) 45%, white);
+  cursor: default;
+}
+
+.heart.is-lit:disabled {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.tools {
+  position: absolute;
+  top: max(2.4svh, env(safe-area-inset-top));
+  right: max(2.4svh, env(safe-area-inset-right));
+  display: flex;
+  gap: 10px;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: var(--tool);
+  height: var(--tool);
+  flex: none;
+  padding: 0;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.tool:hover:not(:disabled) {
+  border-color: var(--on-surface);
+}
+
+.tool:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.tool:disabled {
+  color: var(--on-surface-muted);
+  cursor: default;
+}
+
+.tool .icon-off,
+.tool[aria-pressed="true"] .icon-on {
+  display: none;
+}
+
+.tool[aria-pressed="true"] .icon-off {
+  display: block;
+}
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Shared controls */
+
+.button {
+  min-height: 48px;
+  padding: 0.5em 1.2em;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.button-filled {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+/* Winner. The popup covers the panel and takes the colour of the brightest glass,
+   as if the light had reached the reels as well. */
+
+.winner {
+  width: max-content;
+  min-width: min(var(--popup-width, 0px), 100vw);
+  max-width: 100vw;
+  min-height: min(var(--popup-height, 0px), 100vh);
+  max-height: 100vh;
+  margin: var(--popup-top, auto) auto auto var(--popup-left, auto);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-tertiary);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+
+.winner::backdrop {
+  background: transparent;
+}
+
+.winner[open] {
+  display: grid;
+  align-content: center;
+  animation: arrive 420ms var(--ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.winner .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.winner .frame-face {
+  fill: var(--tertiary);
+}
+
+.winner .frame-ridge {
+  stroke: var(--surface);
+}
+
+.winner-body {
+  position: relative;
+  padding: 5.4svh clamp(22px, 4vw, 72px) 3.6svh;
+}
+
+.winner h2 {
+  font-size: min(8.4svh, 13vw, var(--popup-width, 100vw) * 0.8 / var(--heading-width, 4));
+}
+
+.winner-number {
+  font-family: var(--display);
+  font-size: min(48svh, 80vw / (var(--reel-count) * var(--figure-width, 0.62)));
+  line-height: 0.98;
+  /* The font reserves room for accents above the figures. Pulling the line up leaves the
+     same space above the number as below it. */
+  margin: -0.15em 0 0.085em;
+}
+
+/* Fonts differ in how tall their figures are and where they stand on the line. fonts.js
+   measures both, so every font fills the same place. */
+.winner-number span {
+  position: relative;
+  top: var(--figure-shift, 0);
+  display: block;
+  font-size: calc(1em * var(--figure-scale, 1));
+  line-height: calc(0.98em / var(--figure-scale, 1));
+}
+
+/* The line box of the huge number reaches below its ink and must not catch the clicks
+   that are meant for the buttons. */
+.winner-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: max(1.0625rem, 2.4svh);
+}
+
+.winner .button {
+  border-color: var(--on-tertiary);
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.winner .button-filled {
+  background: var(--on-tertiary);
+  color: var(--tertiary);
+}
+
+.winner .button:focus-visible {
+  outline-color: var(--on-tertiary);
+}
+
+/* Settings drawer */
+
+.drawer {
+  width: min(500px, 100vw);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: calc(var(--lead-width) * 1.5) solid var(--lead);
+  background: var(--surface);
+  color: var(--on-surface);
+  overscroll-behavior: contain;
+  scroll-padding: 88px 0 24px;
+}
+
+.drawer::backdrop {
+  background: transparent;
+}
+
+.drawer[open] {
+  animation: slide-in 320ms var(--ease-out);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 5px solid var(--lead);
+  background: var(--surface);
+}
+
+.drawer-head h2 {
+  font-size: 1.9rem;
+}
+
+.drawer-body {
+  display: block;
+  padding: 0 24px calc(24px + env(safe-area-inset-bottom));
+}
+
+.group-open,
+.group-body {
+  display: grid;
+  gap: 16px;
+}
+
+.group-open {
+  padding: 26px 0 30px;
+}
+
+.group-body {
+  padding: 6px 0 30px;
+}
+
+.group + .group {
+  border-top: 3px solid var(--lead);
+}
+
+.group summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  position: relative;
+  padding: 17px 40px 17px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.group summary::-webkit-details-marker {
+  display: none;
+}
+
+.group summary::after {
+  position: absolute;
+  top: 18px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  content: "";
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') center / contain no-repeat;
+  transition: transform 160ms var(--ease-out);
+}
+
+.group[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.group summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.group-now {
+  color: var(--on-surface-muted);
+}
+
+.group h3 {
+  font-size: 1.35rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label,
+.choices legend {
+  font-weight: 600;
+}
+
+.field label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field output {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 12px;
+  border: 2px solid var(--outline);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-size: 1.125rem;
+  font-variant-numeric: lining-nums;
+}
+
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error-text);
+}
+
+.hint {
+  color: var(--on-surface-muted);
+}
+
+.error {
+  color: var(--error-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.error:empty {
+  display: none;
+}
+
+.alert {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 2px solid var(--error-text);
+  font-weight: 600;
+}
+
+.count {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.choices,
+.themes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.choices legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.choice {
+  position: relative;
+  display: grid;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: grid;
+  grid-template-columns: 1fr 20px;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--outline);
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+/* A custom palette can make the second glass and the panel the same colour, so the fill
+   alone cannot show the choice. The frame and the check mark use text colours, which
+   stand out from any panel. */
+.choice input:checked + span {
+  border-color: var(--on-surface);
+  box-shadow: inset 0 0 0 1px var(--on-surface);
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+/* A box shows that several of these can be ticked. */
+.choice input[type="checkbox"]:not(:checked) + span::after {
+  height: 20px;
+  border: 2px solid var(--outline);
+  border-radius: 3px;
+  content: "";
+}
+
+.choice input:checked + span::after {
+  height: 20px;
+  background: currentColor;
+  content: "";
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>') center / contain no-repeat;
+}
+
+.choice input:focus-visible + span,
+.design input:focus-visible + canvas,
+.pane input:focus-visible + .pane-glass {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.presets {
+  display: grid;
+  gap: 16px;
+}
+
+.picks {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picks.has-pairs {
+  grid-template-columns: 1fr 1fr;
+}
+
+.picks legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.pick .tool {
+  width: 48px;
+  height: 48px;
+}
+
+.tool.is-playing .icon-on {
+  display: none;
+}
+
+.tool.is-playing .icon-off {
+  display: block;
+}
+
+.samples {
+  grid-template-columns: 1fr;
+}
+
+.samples .choice span {
+  min-height: 56px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--secondary);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--on-surface);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: var(--on-surface);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  margin-top: -12px;
+  border: 5px solid var(--on-surface);
+  border-radius: 50%;
+  background: var(--tertiary);
+  appearance: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--on-surface);
+  border-radius: 50%;
+  background: var(--tertiary);
+}
+
+.designs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.design {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.design input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.design canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--lead);
+  border-radius: 3px;
+}
+
+.design input:checked + canvas {
+  outline: 3px solid var(--on-surface);
+  outline-offset: 2px;
+}
+
+.designs legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* With a random design every picture carries a box to tick. */
+.design input[type="checkbox"] ~ span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.design input[type="checkbox"] ~ span::before {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 2px solid var(--outline);
+  border-radius: 3px;
+  content: "";
+}
+
+.design input[type="checkbox"]:checked ~ span::before {
+  border: 0;
+  background: currentColor;
+  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>') center / contain no-repeat;
+}
+
+.design input[type="checkbox"]:not(:checked) + canvas {
+  opacity: 0.45;
+}
+
+.design input:checked ~ span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 18px 10px;
+}
+
+.pane {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pane input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pane-glass {
+  width: 76px;
+  height: 104px;
+  border-radius: 38px 38px 3px 3px;
+}
+
+.pane input:checked ~ .pane-name {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.custom {
+  display: grid;
+  gap: 14px;
+}
+
+.swatches {
+  display: grid;
+  gap: 6px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.swatch input {
+  width: 72px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 2px solid var(--outline);
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+
+.swatch input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.swatch input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+.history {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.history th {
+  padding: 0 0 6px;
+  color: var(--on-surface-muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+.history td {
+  padding: 8px 0;
+  border-top: 1px solid var(--outline);
+}
+
+.history td:first-child {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.confirm {
+  display: grid;
+  gap: 12px;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The notice takes its room from the reels, so the heart never leaves the screen. */
+.is-locked {
+  --reel-height: min(35svh, (100vw - 2 * var(--stage-gutter) - 2 * var(--lead-width)) / (var(--reel-count) * var(--reel-ratio)));
+}
+
+/* Portrait screens: the tools get their own row above the arch. */
+@media (max-aspect-ratio: 1 / 1) {
+  .stage {
+    padding-top: calc(var(--tool) + max(2.4svh, env(safe-area-inset-top)) + 7svh);
+    padding-bottom: max(7svh, env(safe-area-inset-bottom));
+  }
+
+  .title {
+    padding: 3.6svh 0 1.8svh;
+  }
+}
+
+/* Low landscape screens, such as a phone on its side: the rose moves to the right. */
+@media (max-height: 520px) and (min-aspect-ratio: 3 / 2) {
+  :root {
+    --reel-height: min(52svh, 60vw / (var(--reel-count) * var(--reel-ratio)));
+    --heart: clamp(96px, 32svh, 150px);
+  }
+
+  .is-locked {
+    --reel-height: min(40svh, 60vw / (var(--reel-count) * var(--reel-ratio)));
+  }
+
+  .stage {
+    grid-template: 1fr / minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 4vw;
+    padding: 8px max(6vw, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  }
+
+  .board,
+  .heart {
+    grid-row: 1;
+  }
+
+  .heart {
+    align-self: end;
+    margin-bottom: 9svh;
+  }
+
+  .title {
+    padding: 18px 0 8px;
+    font-size: min(7.4svh, 3.6vw);
+  }
+
+  .winner-number {
+    font-size: min(48svh, 54vw / (var(--reel-count) * var(--figure-width, 0.62)));
+  }
+}
+
+/* The change of design, see design-change.js. The new stage opens as an arch with soft
+   edges around the draw button, with a rim of warm light, while the title and the button
+   glide to their new places. The names exist only during the change, because a name turns
+   an element into a layer of its own. */
+
+.change-light {
+  display: none;
+}
+
+.is-opening-design:not(.is-calm-change) .change-light {
+  position: fixed;
+  top: calc(var(--change-y) - var(--change-from));
+  left: calc(var(--change-x) - var(--change-from));
+  display: block;
+  width: calc(2 * var(--change-from));
+  height: calc(4 * var(--change-from));
+  --rim: color-mix(in oklab, var(--tertiary) 62%, white);
+  background:
+    radial-gradient(circle var(--change-from) at 50% 100%, transparent 58%, var(--rim) 82%, transparent 100%) 0 0 / 100% var(--change-from) no-repeat,
+    linear-gradient(90deg, transparent, var(--rim) 9%, transparent 21%, transparent 79%, var(--rim) 91%, transparent) 0 var(--change-from) / 100% calc(3 * var(--change-from)) no-repeat;
+  view-transition-name: change-light;
+}
+
+.is-changing-design .drawer[open] {
+  view-transition-name: drawer;
+}
+
+.is-changing-design .tools {
+  view-transition-name: tools;
+}
+
+.is-changing-design:not(.is-calm-change) .title {
+  view-transition-name: title;
+}
+
+.is-changing-design:not(.is-calm-change) .heart {
+  view-transition-name: heart;
+}
+
+/* The browser passes no clicks to the page while it shows these pictures. */
+.is-changing-design::view-transition {
+  background: var(--ground);
+}
+
+.is-changing-design:not(.is-calm-change)::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: leave-stage 1200ms linear both;
+}
+
+.is-changing-design:not(.is-calm-change)::view-transition-new(root) {
+  mix-blend-mode: normal;
+  mask-image:
+    radial-gradient(circle closest-side, black 72%, transparent),
+    linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+  mask-repeat: no-repeat;
+  animation: open-arch 1200ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.is-changing-design::view-transition-new(change-light) {
+  transform-origin: var(--change-from) var(--change-from);
+  animation: carry-light 1200ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.is-changing-design:not(.is-calm-change)::view-transition-group(title),
+.is-changing-design:not(.is-calm-change)::view-transition-group(heart) {
+  animation-duration: 800ms;
+  animation-delay: 120ms;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.is-changing-design::view-transition-old(title),
+.is-changing-design::view-transition-old(heart),
+.is-changing-design::view-transition-new(title),
+.is-changing-design::view-transition-new(heart) {
+  animation-duration: 260ms;
+  animation-delay: 260ms;
+}
+
+/* The browser puts a layer that is new on top of all others, even of the settings. */
+.is-changing-design::view-transition-group(change-light) {
+  z-index: 1;
+}
+
+.is-changing-design::view-transition-group(title),
+.is-changing-design::view-transition-group(heart),
+.is-changing-design::view-transition-group(tools) {
+  z-index: 2;
+}
+
+.is-changing-design::view-transition-group(drawer) {
+  z-index: 3;
+}
+
+.is-calm-change::view-transition-old(root),
+.is-calm-change::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+/* Almost nothing instead of nothing, because the graphics card only prepares what is
+   visible, and the change waits for it on its first frame. */
+@keyframes open-arch {
+  from {
+    opacity: 0.01;
+    mask-position: calc(var(--change-x) - var(--change-from)) calc(var(--change-y) - var(--change-from)), calc(var(--change-x) - var(--change-from)) var(--change-y);
+    mask-size: calc(2 * var(--change-from)) calc(2 * var(--change-from)), calc(2 * var(--change-from)) 100%;
+  }
+
+  12%, to {
+    opacity: 1;
+  }
+
+  to {
+    mask-position: calc(var(--change-x) - var(--change-to)) calc(var(--change-y) - var(--change-to)), calc(var(--change-x) - var(--change-to)) var(--change-y);
+    mask-size: calc(2 * var(--change-to)) calc(2 * var(--change-to)), calc(2 * var(--change-to)) 100%;
+  }
+}
+
+@keyframes carry-light {
+  from {
+    opacity: 0.01;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.85;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(var(--change-growth));
+  }
+}
+
+@keyframes leave-stage {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* The operator can ask for the full show in the settings, see fullMotion in app.js. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.has-full-motion) *,
+  :root:not(.has-full-motion) *::before,
+  :root:not(.has-full-motion) *::after,
+  :root:not(.has-full-motion) *::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Even a brief width transition gives the positioning code the previous dimensions. */
+  :root:not(.has-full-motion) .winner,
+  :root:not(.has-full-motion) .winner * {
+    transition-property: none !important;
+  }
+
+  :root:not(.has-full-motion) .winner[open] {
+    animation: appear 300ms ease-out !important;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
