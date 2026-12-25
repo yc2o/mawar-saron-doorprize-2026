@@ -1,0 +1,21 @@
+# Windows and macOS system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor folders
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Test coverage output
+coverage/
+
+# Installed packages
+node_modules/
+
+# Environment files
+.env
+.env.*
